@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import stat
+import time
 import unicodedata
 from dataclasses import dataclass
 from functools import cached_property
@@ -333,7 +334,18 @@ class NotesStore:
             raw = text.encode(note.encoding, errors='strict')
         if raw != current:
             mode = stat.S_IMODE(path.stat().st_mode)
-            atomic_write_bytes(path, raw)
+            # Windows readers may hold an open handle briefly. Never retry over
+            # someone else's edit, even if the previous revision was approved.
+            for delay in (0.02, 0.05, 0.10, None):
+                try:
+                    atomic_write_bytes(path, raw)
+                    break
+                except PermissionError:
+                    if delay is None:
+                        raise
+                    time.sleep(delay)
+                    if path.is_symlink() or path.read_bytes() != current:
+                        raise NoteConflict('The file changed while waiting for write access.') from None
             os.chmod(path, mode)
         fresh = self._read(path)
         self.notes[key] = fresh

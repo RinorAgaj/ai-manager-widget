@@ -213,12 +213,18 @@ def test_ui_autosave_conflict_and_copy(qapp, tmp_path):
     db = store(tmp_path)
     note = db.create('UI')
     page = NotesPage(store=db)
+    events = []
+    page.status.connect(events.append)
     try:
         page.select_note(note.key)
         page.set_mode('raw')
         page.editor.setPlainText('first')
-        QTest.qWait(440)
-        assert note.path.read_text(encoding='utf-8') == 'first'
+        # Pump Qt until the delayed write finishes even on a busy build machine.
+        for _ in range(80):
+            QTest.qWait(25)
+            if note.path.read_text(encoding='utf-8') == 'first':
+                break
+        assert note.path.read_text(encoding='utf-8') == 'first', (events,page.save_state.text())
         assert page.save_state.text().endswith('Saved locally')
         page.copy_note()
         assert QApplication.clipboard().text() == 'first'
@@ -362,13 +368,15 @@ def test_ui_instant_new_note_title_format_and_view_memory(qapp, tmp_path):
     db = store(tmp_path)
     page = NotesPage(store=db)
     try:
+        events = []
+        page.status.connect(events.append)
         page.show()
         page.new_note()
         QTest.qWait(40)
         assert page.current_key == 'Untitled Note.md'
         assert page.mode == 'raw' and page.editor.hasFocus()
         page.editor.setPlainText('# Hello\n\n**bold**')
-        assert page.flush()
+        assert page.flush(), (events, page.save_state.text())
         page.title_edit.selectAll()
         QTest.keyClicks(page.title_edit, 'Draft')
         QTest.qWait(800)
@@ -478,3 +486,27 @@ def test_pending_title_saved_before_archive(qapp, tmp_path):
         assert archived.path.is_file()
     finally:
         page.close()
+
+
+@pytest.mark.parametrize('external', [False, True])
+def test_transient_write_lock_rechecks_revision(tmp_path, monkeypatch, external):
+    from core import notes_store
+    db = store(tmp_path)
+    note = db.create('Busy')
+    calls = []
+    real = notes_store.atomic_write_bytes
+
+    def simulate_busy(path, data):
+        calls.append(1)
+        if len(calls) == 1:
+            if external:
+                path.write_text('external', encoding='utf-8')
+            raise PermissionError('sharing violation')
+        real(path, data)
+    monkeypatch.setattr(notes_store, 'atomic_write_bytes', simulate_busy)
+    if external:
+        with pytest.raises(NoteConflict):
+            db.save(note.key, 'local', note.revision)
+        assert note.path.read_text(encoding='utf-8') == 'external'
+    else:
+        assert db.save(note.key, 'local', note.revision).text == 'local'
