@@ -23,10 +23,16 @@ def current_executable():
     """The packaged EXE, or None when running from source (not installable)."""
     if getattr(sys, 'frozen', False):
         return str(Path(sys.executable).resolve())
+    exe = Path(sys.executable).resolve()
+    if exe.name.lower() == 'pythonw.exe' and exe.parent == Path(__file__).resolve().parents[1] / 'runtime':
+        return str(exe)
     return None
 
 
 def command_for(exe: str) -> str:
+    if Path(exe).name.lower() == 'pythonw.exe':
+        script = Path(exe).parents[1] / 'main.py'
+        return f'"{exe}" -B "{script}" {STARTUP_ARG}'
     return f'"{exe}" {STARTUP_ARG}'
 
 
@@ -52,7 +58,7 @@ def status(exe=None, root=winreg.HKEY_CURRENT_USER, run_key=RUN_KEY, approved_ke
 def enable(exe=None, root=winreg.HKEY_CURRENT_USER, run_key=RUN_KEY) -> dict:
     exe = exe if exe is not None else current_executable()
     if not exe:
-        raise ValueError('Start with Windows is available in the packaged AIManagerPublic.exe only.')
+        raise ValueError('Start with Windows is available in the installed app only.')
     with winreg.CreateKeyEx(root, run_key, 0, winreg.KEY_SET_VALUE) as key:
         winreg.SetValueEx(key, VALUE_NAME, 0, winreg.REG_SZ, command_for(exe))
     return status(exe, root, run_key)

@@ -1,8 +1,28 @@
 # AI Manager + Widget
 
-Launch coding agents, resume sessions and schedule messages from one Windows app. The floating desktop widget keeps project shortcuts, Quick Notes and your session queue within reach while you work.
+[**Download the Windows installer (x64)**](https://github.com/RinorAgaj/ai-manager-widget/releases/latest/download/AI-Manager-Widget-Setup.exe) · [Release notes](https://github.com/RinorAgaj/ai-manager-widget/releases/latest) · [SHA-256 checksum](https://github.com/RinorAgaj/ai-manager-widget/releases/latest/download/AI-Manager-Widget-Setup.exe.sha256)
 
-## Try it
+If you switch between coding agents, it's easy to lose track of which terminal has the conversation you need. AI Manager lets you find a recent session, pick up where you left off, or queue a follow-up for later. It works with Codex, Claude Code, Gemini CLI, Antigravity CLI and custom commands. Features vary by tool.
+
+![Floating widget with Keep Active, editor, terminal, notes, queue and notification shortcuts](docs/screenshots/widget.png)
+
+Double-click the widget to open the manager. You can also open your project in VS Code, start a terminal or jot down a note without leaving your current window.
+
+## Install on Windows
+
+1. Download **AI-Manager-Widget-Setup.exe** above. The installer is unsigned, so Windows may show a publisher warning. To verify the file, compare the output of `Get-FileHash .\AI-Manager-Widget-Setup.exe` in PowerShell with the linked checksum.
+2. Run setup from your regular Windows account. It downloads about 97 MB from Python.org and PyPI and checks every download. You don't need to install Python yourself.
+3. Open **AI Manager + Widget** from the Start menu. Choose the tools you use or select **Start offline** to try notes and local automations. Sign in through each tool's own login screen.
+4. Add your project folder, then open **Agent Control** to start a session. Closing the main window keeps the widget and scheduler running. To quit, use the tray menu.
+
+<details>
+<summary>See Quick Notes with a sample Markdown file</summary>
+
+<img src="docs/screenshots/quick_notes.png" width="480" alt="Quick Notes showing a Markdown checklist and a code block">
+
+</details>
+
+## Run from source
 
 On Windows x64 with Python 3.12 installed, open PowerShell in the repository folder and run the following commands.
 
@@ -12,11 +32,12 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python main.py
 ~~~
 
-1. Run the app under your normal Windows account. The first launch opens setup.
-2. Pick tools or select **Start offline**. Browse for an executable if a tool isn't detected. Install or repair selected tools only after reviewing the package and source. WinGet verifies installer hashes. Gemini CLI uses npm's official registry and integrity checks with install scripts disabled. New tools may require reopening the app to refresh PATH.
-3. Use **Sign in** to open the provider's own flow. Complete it there. Native Google clients show their own sign-in and status. A tool version check does not establish identity, a successful launch does not establish delivery, and connection checks send no prompts.
-4. Add a local project. Optionally sign in with GitHub CLI, check the displayed identity, browse accessible repositories and confirm a clone into a new folder. No pushes or Git identity changes are performed. A cancelled clone can leave a hidden partial folder next to the destination.
-5. Choose defaults and review. **Agent Control** lets you select a project and agent, validate the command, choose **Run now** or a future time and confirm. A prompt can consume allowance. Use **Settings → Open setup** to change choices. Applying settings restarts the app. Cancelling discards staged preferences. Tool installs, logins and clones are separate, immediate actions.
+## Configure your tools
+
+1. Pick tools or select **Start offline**. Browse for an executable if a tool isn't detected. Install or repair selected tools only after reviewing the package and source. WinGet verifies installer hashes. Gemini CLI uses npm's official registry and integrity checks with install scripts disabled. New tools may require reopening the app to refresh PATH.
+2. Use **Sign in** to open the provider's own flow. Complete it there. Native Google clients show their own sign-in and status. A tool version check does not establish identity, a successful launch does not establish delivery, and connection checks send no prompts.
+3. Add a local project. Optionally sign in with GitHub CLI, check the displayed identity, browse accessible repositories and confirm a clone into a new folder. No pushes or Git identity changes are performed. A cancelled clone can leave a hidden partial folder next to the destination.
+4. Choose defaults and review. **Agent Control** lets you select a project and agent, validate the command, choose **Run now** or a future time and confirm. A prompt can consume allowance. Use **Settings → Open setup** to change choices. Applying settings restarts the app. Cancelling discards staged preferences. Tool installs, logins and clones are separate, immediate actions.
 
 One account is created for each selected tool. **Advanced** supports additional Codex homes and custom commands. Each Codex home needs its own native login. One Claude profile and one account per Google client are active at a time. Google clients use their own native profile. Never put passwords, cookies or API keys in settings, prompts or arguments. Use a trusted executable. Avoid launching in a project you do not trust.
 
@@ -69,16 +90,13 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python -m pytest -q
 .\.venv\Scripts\python -m pyflakes core ui tests tools main.py
-.\.venv\Scripts\python build.py
 .\.venv\Scripts\python tools\package.py
 ~~~
 
-Run main.py to develop. Regenerate the icon with tools/make_icon.py. The installer compiler is downloaded into .qa and checked against the pinned [NSIS ZIP digest](https://sourceforge.net/projects/nsis/files/NSIS%203/3.11/nsis-3.11.zip/download). dist holds the unpacked app. release holds the installer and checksum. Run AIManagerPublic.exe with --self-test and an absolute path to a disposable report file to exercise the packaged UI. Screenshots are written beside it. Use a separate test desktop. The self-test uses synthetic storage. Build inputs are pinned, but timestamps and other build metadata may vary.
+The packaging script verifies NSIS and the runtime archives against pinned SHA-256 digests. It uses the archive file lists to generate uninstall instructions. The installer and its checksum appear in `release/`. The runtime archives stay out of the installer. See [NOTICE.md](NOTICE.md) and [the download manifest](installer/runtime.lock).
 
-## Release checklist
+For a local PyInstaller build, run `.\.venv\Scripts\python build.py`. That separate build bundles third-party libraries and needs a separate distribution review.
 
-- [ ] Review the GPLv3 terms in LICENSE and complete every distribution item in NOTICE.md, including runtime redistribution rights, attribution, matching dependency sources and build materials.
-- [ ] Check a clean checkout, local history and expanded installer contents with a secret scanner. Exclude credentials, real data, QA screenshots and local configuration.
-- [ ] Exercise a clean offline Windows VM, repair, upgrade, shortcut conflicts, uninstall, multiple monitors and supported display scales. Verify optional installation and cancellation with test accounts.
-- [ ] Verify provider versions and native sign-in with disposable accounts. Only test prompts and power actions with explicit consent.
-- [ ] Review signing, checksums and the final release candidate before distribution.
+## License
+
+[GPL-3.0-only](LICENSE). See [third-party notices](NOTICE.md).

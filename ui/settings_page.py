@@ -95,7 +95,7 @@ class SettingsPage(QWidget):
         self.startup_check.setEnabled(st['installable'])
         self.startup_check.blockSignals(False)
         if not st['installable']:
-            text = 'Available in the packaged AIManagerPublic.exe (running from source now).'
+            text = 'Available in the installed app (running from source now).'
         elif not st['configured']:
             text = 'Off — no startup entry.'
         elif not st['matches_this_exe']:

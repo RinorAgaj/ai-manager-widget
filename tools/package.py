@@ -22,10 +22,20 @@ def compile_setup():
     if hashlib.sha256(data).hexdigest() != DIGEST:
         raise ValueError('NSIS archive failed verification')
     zipfile.ZipFile(io.BytesIO(data)).extractall(qa)
-    dist = ROOT/'dist/AIManagerPublic'
-    if not (dist/'AIManagerPublic.exe').is_file():
-        raise FileNotFoundError('Run build.py first')
-    files = [p.relative_to(dist) for p in dist.rglob('*') if p.is_file()]
+    (ROOT/'build').mkdir(exist_ok=True)
+    files = [Path('main.py'), Path('assets/icon.ico'), Path('assets/icon-256.png')]
+    for pattern in ('core/*.py', 'ui/*.py', 'helpers/*.ps1', 'helpers/*.sh', 'helpers/*.ahk'):
+        files.extend(p.relative_to(ROOT) for p in ROOT.glob(pattern))
+    for line in (ROOT/'installer/runtime.lock').read_text().splitlines():
+        digest, url = line.split()
+        wheel = qa / url.split('/')[-1]
+        if not wheel.exists():
+            wheel.write_bytes(urllib.request.urlopen(url, timeout=120).read())
+        if hashlib.sha256(wheel.read_bytes()).hexdigest() != digest:
+            raise ValueError(f'Invalid download: {wheel.name}')
+        with zipfile.ZipFile(wheel) as package:
+            files.extend(Path('runtime') / entry.filename for entry in package.infolist()
+                         if not entry.is_dir())
     files.extend(p.relative_to(ROOT) for p in (ROOT/'licenses').iterdir() if p.is_file())
     files.extend(map(Path,['LICENSE','README.md','NOTICE.md']))
     dirs = {d for p in files for d in p.parents if d != Path('.')}
@@ -33,7 +43,7 @@ def compile_setup():
     lines.extend(f'RMDir "$INSTDIR\\{p}"' for p in sorted(dirs,reverse=True))
     (ROOT/'build/remove.nsh').write_text('\n'.join(lines)+'\n',encoding='utf8')
     subprocess.run([qa/'nsis-3.11/makensis.exe','/V2',ROOT/'installer/setup.nsi'],cwd=ROOT,check=True)
-    setup = ROOT/'release/AI Manager + Widget Setup.exe'
+    setup = ROOT/'release/AI-Manager-Widget-Setup.exe'
     checksum = hashlib.sha256(setup.read_bytes()).hexdigest()
     setup.with_suffix('.exe.sha256').write_text(f'{checksum}  {setup.name}\n',encoding='ascii')
     print(setup.name,checksum)

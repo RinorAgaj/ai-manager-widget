@@ -400,3 +400,13 @@ def test_overview_fits_a_laptop_viewport_without_scrolling(qapp):
         usage.begin_shutdown()
         automation.begin_shutdown()
         page.close()
+
+
+def test_installed_startup_uses_private_runtime(monkeypatch):
+    from pathlib import Path
+    import sys
+    root = Path(startup.__file__).resolve().parents[1]
+    exe = root / 'runtime' / 'pythonw.exe'
+    monkeypatch.setattr(sys, 'executable', str(exe))
+    assert startup.current_executable() == str(exe)
+    assert startup.command_for(str(exe)) == f'"{exe}" -B "{root / "main.py"}" --startup'

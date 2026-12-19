@@ -6,22 +6,23 @@ The application, build scripts, icon renderer and helper scripts are licensed un
 
 AI Manager + Widget is an independent project. Product names identify the tools it supports.
 
-## Source repository
+## Windows installer
 
-The repository contains the application source, build instructions and third-party notices. The Windows installer and its bundled dependencies are built separately. See the [README](README.md) for setup and build instructions.
+The v5.0.0 online installer contains the application's readable Python code, helper scripts, icons, documentation, license texts and NSIS installation logic. The matching [source tree and build scripts](https://github.com/RinorAgaj/ai-manager-widget/tree/v5.0.0) are available with the release. A copy of the GPL is installed as LICENSE.
 
-## Runtime and build materials
+Setup uses NSIS 3.11 with zlib compression. See [the NSIS license](licenses/NSIS.txt) and [upstream terms](https://nsis.sourceforge.io/License). The installer does not contain the Python interpreter, PyQt, Qt, Microsoft runtime DLLs or provider tools.
 
-* Python 3.12.7 includes its standard library and Windows extensions under the PSF terms and additional notices in licenses/Python.txt. [CPython sources](https://www.python.org/downloads/release/python-3127/).
-* [PyQt6](https://www.riverbankcomputing.com/software/pyqt/intro) 6.11.0 is GPLv3 here. See licenses/pyqt6.txt and licenses/pyqt6_sip.txt for the bindings and SIP runtime. [Binding source](https://pypi.org/project/PyQt6/6.11.0/#files) and [SIP runtime](https://pypi.org/project/PyQt6-sip/13.13.1/#files).
-* PyQt6-Qt6 6.11.2 provides dynamically loaded Qt 6 libraries and plugins. See licenses/pyqt6_qt6.txt and licenses/LGPL-3.0.txt. [Qt sources](https://download.qt.io/archive/qt/6.11/6.11.2/) and [third-party information](https://doc.qt.io/qt-6.11/licenses-used-in-qt.html). Qt is replaceable in _internal/PyQt6/Qt6. Users may modify and replace the libraries and reverse engineer the application to debug these modifications. Keep compatible DLL names and ABI. Rebuild with the documented scripts for other versions.
-* Mistune 3.1.4 is BSD licensed. See licenses/mistune.txt. [Source](https://pypi.org/project/mistune/3.1.4/).
-* The unchanged [PyInstaller](https://pyinstaller.org/en/stable/license.html) 6.22.2 bootloader uses the distribution exception in licenses/pyinstaller.txt. [NSIS](https://nsis.sourceforge.io/License) 3.11 uses zlib compression for this installer. See licenses/NSIS.txt.
-* No provider CLI, Git, GitHub CLI, Node, jq or AutoHotkey interpreter is included. These are separate optional installations with their own terms. The AutoHotkey v2 helper is shipped as readable source.
-* Microsoft runtime DLLs, OpenSSL, SQLite, libffi and Qt plugin dependencies are part of the upstream Windows runtime distributions. Their separate obligations still apply.
+## Packages fetched during setup
 
-## Before distributing a Windows build
+Setup retrieves the following archives directly from Python.org and PyPI. The [manifest](https://github.com/RinorAgaj/ai-manager-widget/blob/v5.0.0/installer/runtime.lock) records each URL and SHA-256 digest. The packages are extracted into the application's private runtime directory. Their license files and metadata remain there.
 
-Binary distribution is pending review. Confirm the rights to any inherited code, artwork and helper scripts. Check Microsoft runtime redistribution permissions and inventory the files in the final installer, including Qt plugins, codecs, Python components and runtime libraries.
+* [CPython 3.13.17](https://www.python.org/downloads/release/python-31317/) uses the Python Software Foundation license and includes third-party components. See runtime/LICENSE.txt for this version.
+* [PyQt6 6.11.0](https://pypi.org/project/PyQt6/6.11.0/) uses the GPLv3 option. See [PyQt6](licenses/pyqt6.txt) and [SIP 13.13.1](licenses/pyqt6_sip.txt).
+* [PyQt6-Qt6 6.11.2](https://pypi.org/project/PyQt6-Qt6/6.11.2/) supplies the dynamically loaded Qt libraries and plugins. See [LGPLv3](licenses/LGPL-3.0.txt), [Qt sources](https://download.qt.io/archive/qt/6.11/6.11.2/) and [third-party notices](https://doc.qt.io/qt-6.11/licenses-used-in-qt.html). Users may replace compatible libraries in runtime/PyQt6/Qt6 and reverse engineer the application to debug changes to those libraries.
+* [Mistune 3.1.4](https://pypi.org/project/mistune/3.1.4/) uses the [BSD license](licenses/mistune.txt).
 
-Provide the applicable notices, complete matching source and build materials for the distributed components. The upstream links above are references only. See the [release checklist](README.md#release-checklist).
+The application does not include the agent CLIs, Git, GitHub CLI, Node, jq or AutoHotkey interpreter. Each is installed separately under its own terms.
+
+## Other builds
+
+The optional local build.py workflow uses Python 3.12.7 and PyInstaller 6.22.2. See [Python](licenses/Python.txt) and [PyInstaller](licenses/pyinstaller.txt). Before distributing an offline bundle, review the exact runtime files, redistribution permissions, notices and corresponding sources for that build.

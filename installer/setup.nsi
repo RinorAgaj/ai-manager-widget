@@ -3,7 +3,7 @@ RequestExecutionLevel user
 SetCompressor /SOLID zlib
 CRCCheck force
 Name "AI Manager + Widget"
-OutFile "..\release\AI Manager + Widget Setup.exe"
+OutFile "..\release\AI-Manager-Widget-Setup.exe"
 Icon "..\assets\icon.ico"
 UninstallIcon "..\assets\icon.ico"
 VIProductVersion "5.0.0.0"
@@ -17,11 +17,12 @@ VIAddVersionKey "ProductVersion" "5.0.0"
 !include LogicLib.nsh
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "AI Manager + Widget"
-!define MUI_WELCOMEPAGE_TEXT "Install for your Windows account, upgrade or repair an existing installation.$\r$\n$\r$\nClose this edition of AI Manager + Widget first. Settings, notes, repositories and optional tools are kept.$\r$\n$\r$\nSetup adds shortcuts without replacing another application's shortcuts."
+!define MUI_WELCOMEPAGE_TEXT "Windows x64. Setup downloads about 97 MB of verified Python and Qt packages from python.org and PyPI. Internet access is required.$\r$\n$\r$\nClose this edition of AI Manager + Widget first. Settings, notes, repositories and optional tools are kept.$\r$\n$\r$\nSetup adds shortcuts without replacing another application's shortcuts."
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "..\LICENSE"
 !insertmacro MUI_PAGE_INSTFILES
-!define MUI_FINISHPAGE_RUN "$INSTDIR\AIManagerPublic.exe"
+!define MUI_FINISHPAGE_RUN "$INSTDIR\runtime\pythonw.exe"
+!define MUI_FINISHPAGE_RUN_PARAMETERS '-B $\"$INSTDIR\main.py$\"'
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
@@ -95,11 +96,35 @@ FunctionEnd
 !macroend
 
 Section
+  InitPluginsDir
+  SetOutPath "$PLUGINSDIR"
+  File "runtime.ps1"
+  File "runtime.lock"
+  DetailPrint "Downloading and verifying the private Python runtime and dependencies..."
+  nsExec::ExecToLog '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\runtime.ps1" "$INSTDIR"'
+  Pop $0
+  ${If} $0 != 0
+    MessageBox MB_OK|MB_ICONSTOP "Runtime installation failed. Check your internet connection, disk space and the installation details." /SD IDOK
+    SetErrorLevel 1
+    Abort
+  ${EndIf}
   SetOutPath "$INSTDIR"
   WriteINIStr "$INSTDIR\install.ini" "App" "Id" "AIManagerPublic"
   WriteINIStr "$INSTDIR\install.ini" "App" "Version" "5.0.0"
   SetOverwrite on
-  File /r "..\dist\AIManagerPublic\*"
+  File "..\main.py"
+  SetOutPath "$INSTDIR\core"
+  File "..\core\*.py"
+  SetOutPath "$INSTDIR\ui"
+  File "..\ui\*.py"
+  SetOutPath "$INSTDIR\helpers"
+  File "..\helpers\*.ps1"
+  File "..\helpers\*.sh"
+  File "..\helpers\*.ahk"
+  SetOutPath "$INSTDIR\assets"
+  File "..\assets\icon.ico"
+  File "..\assets\icon-256.png"
+  SetOutPath "$INSTDIR"
   File "..\LICENSE"
   File "..\README.md"
   File "..\NOTICE.md"
@@ -110,7 +135,7 @@ Section
   WriteRegStr HKCU "$RegKey" "DisplayName" "AI Manager + Widget"
   WriteRegStr HKCU "$RegKey" "DisplayVersion" "5.0.0"
   WriteRegStr HKCU "$RegKey" "Publisher" "AI Manager Contributors"
-  WriteRegStr HKCU "$RegKey" "DisplayIcon" "$INSTDIR\AIManagerPublic.exe"
+  WriteRegStr HKCU "$RegKey" "DisplayIcon" "$INSTDIR\assets\icon.ico"
   WriteRegStr HKCU "$RegKey" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "$RegKey" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegDWORD HKCU "$RegKey" "NoModify" 1
@@ -122,7 +147,7 @@ Section "Uninstall"
   !insertmacro Links remove
   ${If} $Isolated == 0
     ReadRegStr $0 HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "AIManagerPublic"
-    ${If} $0 == '"$INSTDIR\AIManagerPublic.exe" --startup'
+    ${If} $0 == '"$INSTDIR\runtime\pythonw.exe" -B "$INSTDIR\main.py" --startup'
       DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "AIManagerPublic"
     ${EndIf}
   ${EndIf}

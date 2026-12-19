@@ -1,6 +1,6 @@
 param([string]$Root, [string]$Desktop, [string]$Programs, [string]$Action)
 $ErrorActionPreference = 'Stop'
-$exe = Join-Path $Root 'AIManagerPublic.exe'
+$exe = Join-Path $Root 'runtime\pythonw.exe'
 $shell = New-Object -ComObject WScript.Shell
 foreach ($base in @($Programs, $Desktop)) {
     $paths = @('AI Manager + Widget.lnk', 'AI Manager + Widget\AI Manager + Widget.lnk', 'Applications\AI Manager + Widget.lnk')
@@ -25,6 +25,8 @@ foreach ($base in @($Programs, $Desktop)) {
         $tmp = Join-Path $dir (([guid]::NewGuid().ToString()) + '.lnk')
         $link = $shell.CreateShortcut($tmp)
         $link.TargetPath = $exe
+        $link.Arguments = '-B "' + (Join-Path $Root 'main.py') + '"'
+        $link.IconLocation = (Join-Path $Root 'assets\icon.ico') + ',0'
         $link.WorkingDirectory = $Root
         $link.Description = 'AI Manager + Widget'
         $link.Save()
