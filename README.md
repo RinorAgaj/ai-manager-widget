@@ -1,10 +1,18 @@
 # AI Manager
 
-AI Manager is a per-user Windows desktop app for launching agents, working with local sessions, scheduling messages and keeping notes. Owner and contributor **RinorAgaj**. Built with Python and PyQt6. This is a local review build.
+AI Manager is a per-user Windows desktop app for launching agents, working with local sessions, scheduling messages and keeping notes. It uses Python and PyQt6.
 
 ## Try it
 
-1. Verify the SHA-256 checksum of **AI Manager Setup.exe**. The build is unsigned. Run it under your normal Windows account. Python is included.
+On Windows x64 with Python 3.12 installed, open PowerShell in the repository folder and run the following commands.
+
+~~~powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python main.py
+~~~
+
+1. Run the app under your normal Windows account. The first launch opens setup.
 2. Pick tools or select **Start offline**. Browse for an executable if a tool isn't detected. Install or repair selected tools only after reviewing the package and source. WinGet verifies installer hashes. Gemini CLI uses npm's official registry and integrity checks with install scripts disabled. New tools may require reopening the app to refresh PATH.
 3. Use **Sign in** to open the provider's own flow. Complete it there. Native Google clients show their own sign-in and status. A tool version check does not establish identity, a successful launch does not establish delivery, and connection checks send no prompts.
 4. Add a local project. Optionally sign in with GitHub CLI, check the displayed identity, browse accessible repositories and confirm a clone into a new folder. No pushes or Git identity changes are performed. A cancelled clone can leave a hidden partial folder next to the destination.

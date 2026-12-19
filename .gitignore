@@ -20,3 +20,12 @@ __pycache__/
 *.exe
 .idea/
 .vscode/
+
+# Local notes, agent settings and credentials
+*HANDOFF*.md
+.codex/
+.claude/
+*.p12
+*.kdbx
+id_rsa
+id_ed25519
