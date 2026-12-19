@@ -404,7 +404,7 @@ class FloatingQuotaPill(QWidget):
         # Parent MUST be None: a child of MainWindow would hide when the
         # main window hides to tray. Parent-less keeps pill alive in tray mode.
         super().__init__(None)
-        self.setWindowTitle("AI Manager Widget")
+        self.setWindowTitle("AI Manager + Widget")
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, True)
         # Pill visibility must never quit the app (tray owns lifetime).
@@ -462,7 +462,7 @@ class FloatingQuotaPill(QWidget):
         self._cells: Dict[str, _ProfileCell] = {}
         rows = grid_order()
         if not rows:
-            title = QLabel("AI Manager    ·    Double-click to open")
+            title = QLabel("AI Manager + Widget · Double-click to open")
             title.setStyleSheet('color:#cdd6f4; font-weight:600;')
             layout.addWidget(title)
         for row_idx, keys in enumerate(rows):
@@ -635,7 +635,7 @@ class FloatingQuotaPill(QWidget):
 
     def _show_context_menu(self, global_pos) -> None:
         menu = QMenu(self)
-        open_action = menu.addAction("Open AI Manager")
+        open_action = menu.addAction("Open AI Manager + Widget")
         open_action.triggered.connect(lambda: self.open_manager_requested.emit())
         queue_action = menu.addAction("Session Queue…")
         queue_action.triggered.connect(lambda: self.session_queue_requested.emit())

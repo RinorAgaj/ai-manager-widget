@@ -33,7 +33,7 @@ def compile_setup():
     lines.extend(f'RMDir "$INSTDIR\\{p}"' for p in sorted(dirs,reverse=True))
     (ROOT/'build/remove.nsh').write_text('\n'.join(lines)+'\n',encoding='utf8')
     subprocess.run([qa/'nsis-3.11/makensis.exe','/V2',ROOT/'installer/setup.nsi'],cwd=ROOT,check=True)
-    setup = ROOT/'release/AI Manager Setup.exe'
+    setup = ROOT/'release/AI Manager + Widget Setup.exe'
     checksum = hashlib.sha256(setup.read_bytes()).hexdigest()
     setup.with_suffix('.exe.sha256').write_text(f'{checksum}  {setup.name}\n',encoding='ascii')
     print(setup.name,checksum)

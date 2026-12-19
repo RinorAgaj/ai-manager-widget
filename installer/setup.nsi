@@ -2,13 +2,13 @@ Unicode true
 RequestExecutionLevel user
 SetCompressor /SOLID zlib
 CRCCheck force
-Name "AI Manager"
-OutFile "..\release\AI Manager Setup.exe"
+Name "AI Manager + Widget"
+OutFile "..\release\AI Manager + Widget Setup.exe"
 Icon "..\assets\icon.ico"
 UninstallIcon "..\assets\icon.ico"
 VIProductVersion "5.0.0.0"
-VIAddVersionKey "ProductName" "AI Manager"
-VIAddVersionKey "FileDescription" "AI Manager"
+VIAddVersionKey "ProductName" "AI Manager + Widget"
+VIAddVersionKey "FileDescription" "AI Manager + Widget"
 VIAddVersionKey "LegalCopyright" "AI Manager Contributors"
 VIAddVersionKey "FileVersion" "5.0.0"
 VIAddVersionKey "ProductVersion" "5.0.0"
@@ -16,8 +16,8 @@ VIAddVersionKey "ProductVersion" "5.0.0"
 !include FileFunc.nsh
 !include LogicLib.nsh
 !define MUI_ABORTWARNING
-!define MUI_WELCOMEPAGE_TITLE "AI Manager"
-!define MUI_WELCOMEPAGE_TEXT "Install for your Windows account, upgrade or repair an existing installation.$\r$\n$\r$\nClose this edition of AI Manager first. Settings, notes, repositories and optional tools are kept.$\r$\n$\r$\nSetup adds shortcuts without replacing another application's shortcuts."
+!define MUI_WELCOMEPAGE_TITLE "AI Manager + Widget"
+!define MUI_WELCOMEPAGE_TEXT "Install for your Windows account, upgrade or repair an existing installation.$\r$\n$\r$\nClose this edition of AI Manager + Widget first. Settings, notes, repositories and optional tools are kept.$\r$\n$\r$\nSetup adds shortcuts without replacing another application's shortcuts."
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "..\LICENSE"
 !insertmacro MUI_PAGE_INSTFILES
@@ -53,7 +53,7 @@ Var Menu
   System::Call 'kernel32::OpenMutexW(i 0x100000,i 0,w "Local\AIManagerPublicSingleInstance")p.r0'
   ${If} $0 != 0
     System::Call 'kernel32::CloseHandle(p r0)'
-    MessageBox MB_OK|MB_ICONEXCLAMATION "Exit AI Manager from the tray before continuing." /SD IDOK
+    MessageBox MB_OK|MB_ICONEXCLAMATION "Exit AI Manager + Widget from the tray before continuing." /SD IDOK
     Abort
   ${EndIf}
   System::Call 'kernel32::GetFileAttributesW(w "$INSTDIR") i.r0'
@@ -107,7 +107,7 @@ Section
   File "..\licenses\*"
   SetOutPath "$INSTDIR"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
-  WriteRegStr HKCU "$RegKey" "DisplayName" "AI Manager"
+  WriteRegStr HKCU "$RegKey" "DisplayName" "AI Manager + Widget"
   WriteRegStr HKCU "$RegKey" "DisplayVersion" "5.0.0"
   WriteRegStr HKCU "$RegKey" "Publisher" "AI Manager Contributors"
   WriteRegStr HKCU "$RegKey" "DisplayIcon" "$INSTDIR\AIManagerPublic.exe"

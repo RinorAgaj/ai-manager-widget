@@ -48,7 +48,7 @@ def main():
         os.environ['AIM_PUBLIC_QA'] = '1'
         os.environ['PATH'] = os.environ.get('SystemRoot',r'C:\Windows') + r'\System32'
     elif single_instance.acquire() != single_instance.PRIMARY:
-        _message("AI Manager is already running. Check the system tray.")
+        _message("AI Manager + Widget is already running. Check the system tray.")
         return
 
     from core import config

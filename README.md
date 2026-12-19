@@ -1,6 +1,6 @@
-# AI Manager
+# AI Manager + Widget
 
-AI Manager is a per-user Windows desktop app for launching agents, working with local sessions, scheduling messages and keeping notes. It uses Python and PyQt6.
+Launch coding agents, resume sessions and schedule messages from one Windows app. The floating desktop widget keeps project shortcuts, Quick Notes and your session queue within reach while you work.
 
 ## Try it
 
@@ -47,7 +47,7 @@ The four supported substitutions are {project}, {model}, {effort} and {prompt}. 
 
 ### Daily use
 
-* Double-click the widget or use the tray to open AI Manager. Right-click to choose desktop or always-on-top mode, lock or recover the position. The widget includes project actions, Quick Notes, Session Queue, the bell and a Keep Active switch. Closing the window keeps the tray and scheduler running.
+* Double-click the widget or use the tray to open AI Manager + Widget. Right-click to choose desktop or always-on-top mode, lock or recover the position. The widget includes project actions, Quick Notes, Session Queue, the bell and a Keep Active switch. Closing the window keeps the tray and scheduler running.
 * Session Queue lists open and recent sessions. Search, preview, save a message, select multiple targets, delay or choose a reset time. **Only press Enter** submits text already typed in a verified open terminal. No action targets the focused window. Closed sessions can wait for approval or resume with a prompt. Late or changed targets require review. Check job history before retrying an uncertain result.
 * Continue at reset uses the recorded limit plus a configurable delay of at least two minutes. Claude usage is only as recent as its latest status-line observation. Install or remove the optional bridge in Settings. It requires Git Bash and jq. Codex refreshes metadata without sending a model turn. Window Primer sends a real request after confirmation.
 * Sessions supports native resume and fork, filtering, IDs and paths. Only Codex homes support compatible copying, goal handling, index repair and backup restore. Close active writers first. Never convert a native session across providers.
@@ -56,7 +56,7 @@ The four supported substitutions are {project}, {model}, {effort} and {prompt}. 
 
 ## Storage and recovery
 
-Application files live in %LOCALAPPDATA%\Programs\AIManagerPublic and user data in %LOCALAPPDATA%\AIManagerPublic. Qt preferences use HKCU\Software\AIManagerPublic. Startup is an optional per-user Run value. No preferences or secrets are migrated from other software. If a shortcut name is occupied, look inside the AI Manager folder. For missing tools, run diagnostics in Settings, recheck versions and browse or reinstall from the official vendor. Sign in again if a native session expired. Local features work offline.
+Application files live in %LOCALAPPDATA%\Programs\AIManagerPublic and user data in %LOCALAPPDATA%\AIManagerPublic. Qt preferences use HKCU\Software\AIManagerPublic. Startup is an optional per-user Run value. No preferences or secrets are migrated from other software. If a shortcut name is occupied, look inside the AI Manager + Widget folder. For missing tools, run diagnostics in Settings, recheck versions and browse or reinstall from the official vendor. Sign in again if a native session expired. Local features work offline.
 
 To repair or upgrade, exit from the tray and rerun setup. Before uninstalling, remove the optional Claude bridge from Settings and exit. Use Windows Installed apps. The uninstaller leaves data, projects and separately installed tools intact. Back up data before manually removing it.
 

@@ -3,7 +3,10 @@ $ErrorActionPreference = 'Stop'
 $exe = Join-Path $Root 'AIManagerPublic.exe'
 $shell = New-Object -ComObject WScript.Shell
 foreach ($base in @($Programs, $Desktop)) {
-    $paths = @('AI Manager.lnk', 'AI Manager\AI Manager.lnk', 'Applications\AI Manager.lnk')
+    $paths = @('AI Manager + Widget.lnk', 'AI Manager + Widget\AI Manager + Widget.lnk', 'Applications\AI Manager + Widget.lnk')
+    if ($Action -eq 'remove') {
+        $paths += @('AI Manager.lnk', 'AI Manager\AI Manager.lnk', 'Applications\AI Manager.lnk')
+    }
     foreach ($name in $paths) {
         $path = Join-Path $base $name
         $dir = Split-Path -Parent $path
@@ -23,7 +26,7 @@ foreach ($base in @($Programs, $Desktop)) {
         $link = $shell.CreateShortcut($tmp)
         $link.TargetPath = $exe
         $link.WorkingDirectory = $Root
-        $link.Description = 'AI Manager'
+        $link.Description = 'AI Manager + Widget'
         $link.Save()
         try { [IO.File]::Move($tmp, $path) }
         finally { if ([IO.File]::Exists($tmp)) { [IO.File]::Delete($tmp) } }

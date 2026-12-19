@@ -289,7 +289,7 @@ def test_main_window_routes_widget_switch_to_the_ahk_controller(qapp, monkeypatc
         assert calls == [('start', False), ('stop',)]                    # Unlimited = timed False
         assert [k for k, _ in main_window.PAGES] == ['overview', 'queue', 'sessions', 'agents', 'automations', 'notes',
                                                      'settings']
-        assert window.windowTitle() == 'AI Manager 5.0.0'
+        assert window.windowTitle() == 'AI Manager + Widget 5.0.0'
     finally:
         window._force_exit = True
         window.session_widget.begin_shutdown()

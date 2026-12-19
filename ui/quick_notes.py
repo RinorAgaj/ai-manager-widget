@@ -52,7 +52,7 @@ class QuickNotesWindow(QWidget):
         self.suspended = False     # closed because AI Manager opened; reopens when it closes
         self._settings = isolated_settings(QSettings, 'AIManagerPublic', 'QuickNotes')
         self.setObjectName('QuickNotes')
-        self.setWindowTitle('Notes — AI Manager')
+        self.setWindowTitle('Notes — AI Manager + Widget')
         self.setWindowIcon(QApplication.windowIcon())
         self.setAttribute(Qt.WidgetAttribute.WA_QuitOnClose, False)
         self.setStyleSheet(DARK_STYLESHEET + QUICK_STYLE)

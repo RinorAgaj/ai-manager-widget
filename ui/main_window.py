@@ -24,7 +24,7 @@ PAGES = (('overview', 'Overview'), ('queue', 'Session Queue'), ('sessions', 'Ses
 
 
 def load_app_icon() -> QIcon:
-    """The AI Manager mark (ui/brand.py) for window, taskbar, tray and dialogs."""
+    """The AI Manager + Widget mark (ui/brand.py) for window, taskbar, tray and dialogs."""
     from ui.brand import app_icon
     return app_icon()
 
@@ -89,9 +89,9 @@ class MainWindow(QMainWindow):
         side.setFixedWidth(210)
         side_lay = QVBoxLayout(side)
         side_lay.setContentsMargins(0, 0, 0, 0)
-        brand = QLabel("  AI Manager")
-        brand.setStyleSheet("font-size: 15px; font-weight: 900; color: #cdd6f4; padding: 18px 12px 6px 12px; "
-                            "background: #181825; letter-spacing: 1px;")
+        brand = QLabel(APP_NAME)
+        brand.setStyleSheet("font-size: 14px; font-weight: 900; color: #cdd6f4; padding: 18px 10px 6px 10px; "
+                            "background: #181825;")
         side_lay.addWidget(brand)
         self.nav = QListWidget()
         self.nav.setObjectName('Sidebar')
@@ -175,7 +175,7 @@ class MainWindow(QMainWindow):
             self._notes = NotesPage()
             self._notes.status.connect(self.set_status_message)
             # The Notes tab is a host: the one NotesPage moves to the Quick Notes
-            # window while AI Manager is in the tray, and back here when it opens.
+            # window while AI Manager + Widget is in the tray, and back here when it opens.
             host = QWidget()
             home = QVBoxLayout(host)
             home.setContentsMargins(0, 0, 0, 0)
@@ -289,7 +289,7 @@ class MainWindow(QMainWindow):
         box.buttonClicked.connect(lambda _b: self.automation.cancel(job_id))
         box.show()
         if hasattr(self, 'tray_icon'):
-            self.tray_icon.showMessage("AI Manager", f'{action} in {POWER_WARNING_TEXT}', QSystemTrayIcon.MessageIcon.Warning, 8000)
+            self.tray_icon.showMessage("AI Manager + Widget", f'{action} in {POWER_WARNING_TEXT}', QSystemTrayIcon.MessageIcon.Warning, 8000)
 
     # --------------------------------------------------------------- widget
     def _init_pill(self):
@@ -315,7 +315,7 @@ class MainWindow(QMainWindow):
             summary = self.automation.summary()
             self.pill.set_automation_summary(summary)
             if hasattr(self, 'tray_icon'):
-                lines = ['AI Manager']
+                lines = ['AI Manager + Widget']
                 keep = summary['keep']
                 if keep.get('phase') in ('Active', 'Paused'):
                     lines.append(f"Keep Active: {keep['phase']}")
@@ -332,9 +332,9 @@ class MainWindow(QMainWindow):
     # ----------------------------------------------------------------- tray
     def _init_tray(self, icon: QIcon):
         self.tray_icon = QSystemTrayIcon(icon, self)
-        self.tray_icon.setToolTip("AI Manager")
+        self.tray_icon.setToolTip("AI Manager + Widget")
         tray_menu = QMenu()
-        tray_menu.addAction("Show AI Manager", self.show_window)
+        tray_menu.addAction("Show AI Manager + Widget", self.show_window)
         tray_menu.addAction("Session Queue…", self.open_session_queue)
         tray_menu.addAction("Open Notes", self.open_notes)
         tray_menu.addAction("Refresh usage", self.refresh_quotas)
@@ -441,7 +441,7 @@ class MainWindow(QMainWindow):
         self.show_window()
 
     def open_session_queue(self):
-        """Widget / tray: the Session Queue page if AI Manager is open, else its own small window."""
+        """Widget / tray: the Session Queue page if AI Manager + Widget is open, else its own small window."""
         if self._is_open():
             self.go_to('queue')
             self.show_window()
@@ -471,7 +471,7 @@ class MainWindow(QMainWindow):
         return session
 
     def _queue_host(self):
-        """Where Session Queue dialogs open: the page if AI Manager is open, else its window."""
+        """Where Session Queue dialogs open: the page if AI Manager + Widget is open, else its window."""
         self.open_session_queue()
         return self.queue_panel if self._is_open() else self.queue_window.panel
 
@@ -491,7 +491,7 @@ class MainWindow(QMainWindow):
         self._queue_host().continue_session(session)
 
     # ---------------------------------------------------------- Quick Notes
-    # One Notes view at a time: while AI Manager is open (visible, not
+    # One Notes view at a time: while AI Manager + Widget is open (visible, not
     # minimised) the Notes page lives here; otherwise the Quick Notes window
     # may hold it. Every show/hide/minimise funnels into _sync_quick_notes.
     def open_quick_notes(self):
@@ -547,7 +547,7 @@ class MainWindow(QMainWindow):
         summary = self.automation.active_summary_for_exit()
         if summary:
             from ui.setup import ask
-            return ask(self, 'Restart AI Manager', 'Apply settings and restart?\\n' + summary)
+            return ask(self, 'Restart AI Manager + Widget', 'Apply settings and restart?\\n' + summary)
         return True
 
     def force_quit(self):
@@ -558,10 +558,10 @@ class MainWindow(QMainWindow):
             self.show_window()
             return
         summary = self.automation.active_summary_for_exit()
-        text = 'Exit AI Manager?\n\nThe desktop widget and tray icon will close.'
+        text = 'Exit AI Manager + Widget?\n\nThe desktop widget and tray icon will close.'
         if summary:
             text += '\n\n' + summary
-        if QMessageBox.question(self, 'Exit AI Manager', text,
+        if QMessageBox.question(self, 'Exit AI Manager + Widget', text,
                                 defaultButton=QMessageBox.StandardButton.No) != QMessageBox.StandardButton.Yes:
             return
         self._shutdown()
@@ -626,7 +626,7 @@ class MainWindow(QMainWindow):
         if not self._first_minimize_shown:
             self._first_minimize_shown = True
             self.tray_icon.showMessage(
-                "AI Manager", "Still running in the tray. Automations and the widget keep working. "
+                "AI Manager + Widget", "Still running in the tray. Automations and the widget keep working. "
                 "Use tray > Exit to quit.", QSystemTrayIcon.MessageIcon.Information, 3000)
 
     def _restore_main_settings(self):
@@ -661,7 +661,7 @@ class MainWindow(QMainWindow):
         self.set_status_message(message)
         if not self._error_balloon_shown and self.tray_icon.isVisible():
             self._error_balloon_shown = True
-            self.tray_icon.showMessage('AI Manager', message, QSystemTrayIcon.MessageIcon.Warning, 6000)
+            self.tray_icon.showMessage('AI Manager + Widget', message, QSystemTrayIcon.MessageIcon.Warning, 6000)
 
 
-POWER_WARNING_TEXT = '60 seconds — open AI Manager to cancel'
+POWER_WARNING_TEXT = '60 seconds — open AI Manager + Widget to cancel'

@@ -5,11 +5,11 @@ VSVersionInfo(
   kids=[
     StringFileInfo([StringTable('040904B0', [
       StringStruct('CompanyName', 'AI Manager Contributors'),
-      StringStruct('FileDescription', 'AI Manager'),
+      StringStruct('FileDescription', 'AI Manager + Widget'),
       StringStruct('FileVersion', '5.0.0'),
       StringStruct('InternalName', 'AIManagerPublic'),
       StringStruct('OriginalFilename', 'AIManagerPublic.exe'),
-      StringStruct('ProductName', 'AI Manager'),
+      StringStruct('ProductName', 'AI Manager + Widget'),
       StringStruct('ProductVersion', '5.0.0')])]),
     VarFileInfo([VarStruct('Translation', [1033, 1200])])
   ]

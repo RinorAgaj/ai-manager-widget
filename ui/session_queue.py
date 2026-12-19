@@ -586,7 +586,7 @@ class ScheduleMessageDialog(QDialog):
         self.session, self.automation, self.usage = session, automation, usage
         self.job = None
         self.details = None
-        self.setWindowTitle('Schedule a message — AI Manager')
+        self.setWindowTitle('Schedule a message — AI Manager + Widget')
         self.setModal(True)
         screen = QGuiApplication.screenAt(QCursor.pos()) or QGuiApplication.primaryScreen()
         height = min(860, (screen.availableGeometry().height() - 60) if screen else 860)
@@ -897,7 +897,7 @@ class MultiMessageDialog(QDialog):
         super().__init__(parent)
         self.sessions, self.automation, self.usage = list(sessions), automation, usage
         self.jobs = []
-        self.setWindowTitle(f'Message {len(self.sessions)} sessions — AI Manager')
+        self.setWindowTitle(f'Message {len(self.sessions)} sessions — AI Manager + Widget')
         self.resize(720, 640)
         lay = QVBoxLayout(self)
         lay.setContentsMargins(22, 18, 22, 14)
@@ -982,7 +982,7 @@ class SessionQueueWindow(QWidget):
 
     def __init__(self, automation, usage):
         super().__init__(None, Qt.WindowType.Window)
-        self.setWindowTitle('Session Queue — AI Manager')
+        self.setWindowTitle('Session Queue — AI Manager + Widget')
         self.setWindowIcon(QApplication.windowIcon())
         self.setAttribute(Qt.WidgetAttribute.WA_QuitOnClose, False)
         self.setStyleSheet(DARK_STYLESHEET)

@@ -27,16 +27,16 @@ class SettingsPage(QWidget):
         layout = QVBoxLayout(content)
         layout.setContentsMargins(24, 20, 24, 24)
         layout.setSpacing(14)
-        layout.addWidget(page_header('Settings', f'AI Manager {APP_VERSION} · data in {app_paths.data_dir()}'))
+        layout.addWidget(page_header('Settings', f'AI Manager + Widget {APP_VERSION} · data in {app_paths.data_dir()}'))
 
         setup = QPushButton('Open setup   ·   Tools, accounts, agents, projects and desktop')
         setup.setObjectName('PrimaryButton')
         setup.clicked.connect(self.setup_requested)
         layout.addWidget(setup)
-        frame, body = section('Windows startup', 'Start AI Manager when you sign in to Windows (per-user, no '
+        frame, body = section('Windows startup', 'Start AI Manager + Widget when you sign in to Windows (per-user, no '
                                                  'admin rights). It starts in the tray with your widget settings; the '
                                                  'main window does not open.')
-        self.startup_check = QCheckBox('Start AI Manager with Windows')
+        self.startup_check = QCheckBox('Start AI Manager + Widget with Windows')
         self.startup_state = plain_label('', 'MutedText')
         self.startup_check.toggled.connect(self._startup_toggled)
         body.addWidget(self.startup_check)
@@ -45,7 +45,7 @@ class SettingsPage(QWidget):
         self.refresh_startup()
 
         frame, body = section('Usage monitoring', 'Codex: documented app-server metadata reads (no model turns). '
-                                                  'Claude: passive status-line observations only; AI Manager sends '
+                                                  'Claude: passive status-line observations only; AI Manager + Widget sends '
                                                   'no Claude requests.')
         self.interval = QComboBox()
         for label, seconds in INTERVALS:
@@ -57,7 +57,7 @@ class SettingsPage(QWidget):
         body.addLayout(row(QLabel('Codex refresh'), self.interval, None))
         layout.addWidget(frame)
 
-        frame, body = section('Claude status-line bridge', 'Lets AI Manager see the 5-hour / 7-day allowance that '
+        frame, body = section('Claude status-line bridge', 'Lets AI Manager + Widget see the 5-hour / 7-day allowance that '
                               'Claude Code already passes to your status line. Your current status line keeps '
                               'working unchanged; the current status line is backed up and the change is reversible.')
         self.bridge_state = plain_label('', 'MutedText')
@@ -110,10 +110,10 @@ class SettingsPage(QWidget):
         try:
             if on:
                 startup.enable()
-                self.status.emit('AI Manager will start with Windows.')
+                self.status.emit('AI Manager + Widget will start with Windows.')
             else:
                 startup.disable()
-                self.status.emit('AI Manager will no longer start with Windows.')
+                self.status.emit('AI Manager + Widget will no longer start with Windows.')
         except Exception as error:  # noqa: BLE001
             QMessageBox.warning(self, 'Windows startup', str(error))
         self.refresh_startup()
@@ -144,7 +144,7 @@ class SettingsPage(QWidget):
 
     def _install(self):
         if QMessageBox.question(self, 'Install Claude bridge',
-                                'AI Manager will save the selected account’s current status line and put a small bridge in front of '
+                                'AI Manager + Widget will save the selected account’s current status line and put a small bridge in front of '
                                 'your status line. Your existing status line output stays the same. Continue?',
                                 defaultButton=QMessageBox.StandardButton.No) != QMessageBox.StandardButton.Yes:
             return
@@ -171,7 +171,7 @@ class SettingsPage(QWidget):
         self.diag.setPlainText('Running…')
 
         def work():
-            lines = [f'AI Manager {APP_VERSION}', f'Data folder: {app_paths.data_dir()}']
+            lines = [f'AI Manager + Widget {APP_VERSION}', f'Data folder: {app_paths.data_dir()}']
             for name, fn in (('Claude Code', cli_resolver.claude_exe), ('node', cli_resolver.node_exe),
                              ('Codex CLI', cli_resolver.codex_js), ('AutoHotkey', cli_resolver.autohotkey_exe),
                              ('PowerShell', cli_resolver.windows_powershell)):

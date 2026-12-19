@@ -6,7 +6,7 @@ import hashlib
 import re
 import uuid
 
-APP_NAME = 'AI Manager'
+APP_NAME = 'AI Manager + Widget'
 APP_VERSION = '5.0.0'
 DEFAULT_POLL_INTERVAL_SECONDS = 300
 PROVIDER_CODEX, PROVIDER_CLAUDE = 'codex', 'claude'

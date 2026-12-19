@@ -1,4 +1,4 @@
-"""Build AI Manager into dist/AIManagerPublic/ (does NOT deploy it).
+"""Build AI Manager + Widget into dist/AIManagerPublic/ (does NOT deploy it).
 
 Run with the project environment:  .venv\\Scripts\\python build.py
 Build the per-user installer with tools/package.py.
@@ -12,7 +12,7 @@ import sys
 def build():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     print("=" * 60)
-    print("Building AI Manager (PyInstaller, AIManager.spec)")
+    print("Building AI Manager + Widget (PyInstaller, AIManager.spec)")
     print("Interpreter:", sys.executable)
     print("=" * 60)
     res = subprocess.run([sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "AIManager.spec"],

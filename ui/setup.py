@@ -59,7 +59,7 @@ class Setup(QDialog):
 
     def __init__(self, parent=None, detect=True):
         super().__init__(parent)
-        self.setWindowTitle('AI Manager')
+        self.setWindowTitle('AI Manager + Widget')
         self.setStyleSheet(DARK_STYLESHEET + '''
             QDialog, QScrollArea > QWidget > QWidget { background-color:#11111b; }
             QTableWidget, QListWidget { background:#1e1e2e; gridline-color:#45475a; border-radius:6px; }
@@ -348,7 +348,7 @@ class Setup(QDialog):
         obj = self.selected(key)
         if not obj:
             return
-        if not ask(self,'Remove from AI Manager', 'Remove this entry and its dependent assignments? '
+        if not ask(self,'Remove from AI Manager + Widget', 'Remove this entry and its dependent assignments? '
                    'Account removal also removes its agent definitions. Provider files and folders stay in place. '
                    'Affected queued jobs will require review.'):
             return
@@ -381,7 +381,7 @@ class Setup(QDialog):
             self.message.setText('Choose a tool first.')
             return
         dialog = QDialog(self)
-        dialog.setWindowTitle('AI Manager')
+        dialog.setWindowTitle('AI Manager + Widget')
         dialog.setMinimumWidth(565)
         form = QFormLayout(dialog)
         fields = {}
@@ -518,7 +518,7 @@ class Setup(QDialog):
         form.addRow('Default project',self.default_project)
         self.paths = {}
         for k, label, hint in [('vscode_exe','Editor','VS Code'), ('terminal_exe','Terminal','Windows PowerShell'),
-                               ('notes_dir','Notes folder','AI Manager data folder')]:
+                               ('notes_dir','Notes folder','AI Manager + Widget data folder')]:
             self.paths[k] = w = QLineEdit(self.data['paths'].get(k) or '')
             w.setPlaceholderText(hint)
             form.addRow(label,picker(w,k=='notes_dir'))
@@ -572,7 +572,7 @@ class Setup(QDialog):
                               ('Open Overview','overview')], 'overview')
         layout.addLayout(row(QLabel('After setup'),self.finish,None))
         layout.addWidget(plain_label('No prompt, primer or automation runs during setup. '
-            'Changing a destination blocks its jobs for review. Settings changes restart AI Manager.'))
+            'Changing a destination blocks its jobs for review. Settings changes restart AI Manager + Widget.'))
 
     def review(self):
         d = self.data
@@ -598,7 +598,7 @@ class Setup(QDialog):
 
     def move_to(self, n):
         self.pages.setCurrentIndex(n)
-        self.progress.setText(f'AI Manager     /     STEP {n+1} OF 5')
+        self.progress.setText(f'AI Manager + Widget     /     STEP {n+1} OF 5')
         self.heading.setText(self.titles[n])
         self.back.setEnabled(n>0)
         self.skip.setVisible(n<4)
